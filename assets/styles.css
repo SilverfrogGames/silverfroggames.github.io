@@ -547,3 +547,10 @@ main {
   .brand-name { display: none; }
   .brand-mark { width: 2.85rem; }
 }
+
+/* Hero tagline: wide spacing, about two characters between each */
+.lede .zh {
+  letter-spacing: 2em;
+  margin-right: -2em;
+  white-space: nowrap;
+}
