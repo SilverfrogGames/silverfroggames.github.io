@@ -1,4 +1,4 @@
-/* Silverfrog · 銀蛙工作室
+/* SILVERFROG.GAME
    Dark, quiet, a little playful. No trackers. */
 
 :root {
@@ -13,8 +13,8 @@
   --line-strong: rgba(201, 209, 218, 0.28);
   --sage: #9aaf9e;
   --glow: rgba(186, 202, 214, 0.16);
-  --font-display: "Fraunces", "Songti TC", "Songti SC", "Noto Serif TC", "PMingLiU", Palatino, Georgia, serif;
-  --font-body: "PingFang TC", "Hiragino Sans CNS", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Fraunces", Palatino, Georgia, serif;
+  --font-body: "Segoe UI", system-ui, sans-serif;
   --space: 1.25rem;
   --measure: 38rem;
   --wide: 68rem;
@@ -127,24 +127,12 @@ a:focus-visible,
 }
 
 .brand-name {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.15;
-}
-
-.brand-name .zh {
-  font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  font-optical-sizing: auto;
-  letter-spacing: 0.04em;
-}
-
-.brand-name .en {
-  font-size: 0.62rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  line-height: 1.15;
+  color: var(--silver-bright);
 }
 
 .nav-links {
@@ -158,21 +146,13 @@ a:focus-visible,
 .nav-links a {
   color: var(--ink-muted);
   text-decoration: none;
-  font-size: 0.9rem;
-  letter-spacing: 0.04em;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .nav-links a:hover {
   color: var(--silver-bright);
-}
-
-.nav-links .en {
-  display: block;
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  margin-top: 0.1rem;
 }
 
 /* ——— Layout ——— */
@@ -200,25 +180,12 @@ main {
 
 .section-label {
   margin: 0 0 1.75rem;
-}
-
-.section-label .zh {
-  display: block;
   font-family: var(--font-display);
   font-size: 1.75rem;
   font-weight: 500;
   font-optical-sizing: auto;
   letter-spacing: 0.06em;
   line-height: 1.2;
-}
-
-.section-label .en {
-  display: block;
-  margin-top: 0.35rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
 }
 
 /* ——— Hero ——— */
@@ -263,26 +230,15 @@ main {
 
 .hero h1 {
   margin: 0;
-  font-weight: 500;
-}
-
-.hero h1 .zh {
-  display: block;
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 4vw, 2.3rem);
-  font-optical-sizing: auto;
-  letter-spacing: 0.32em;
-  text-indent: 0.32em;
-  line-height: 1.15;
+  font-size: clamp(1.35rem, 4.2vw, 2.15rem);
   font-weight: 500;
+  font-optical-sizing: auto;
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
+  line-height: 1.15;
+  text-transform: uppercase;
   color: var(--silver-bright);
-}
-
-.hero-wordmark {
-  display: block;
-  width: min(11rem, 60%);
-  height: auto;
-  margin: 0.9rem auto 0;
 }
 
 .lede {
@@ -290,25 +246,25 @@ main {
   max-width: var(--measure);
 }
 
-.lede .zh,
-.intro .zh,
-.coming-soon .zh,
-.contact-copy .zh {
-  display: block;
+.tagline {
+  font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+  font-weight: 400;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.82;
+}
+
+.intro,
+.contact-copy {
+  margin: 0 0 2rem;
+  max-width: var(--measure);
   color: var(--ink);
 }
 
-.lede .en,
-.intro .en,
-.coming-soon .en,
-.contact-copy .en,
-.platforms-note .en,
-.fineprint .en {
-  display: block;
-  margin-top: 0.35rem;
-  color: var(--ink-muted);
-  font-size: 0.92em;
-  line-height: 1.65;
+.contact-copy {
+  margin-bottom: 0.35rem;
 }
 
 .rule {
@@ -320,11 +276,6 @@ main {
 }
 
 /* ——— Platforms ——— */
-
-.intro {
-  margin: 0 0 2rem;
-  max-width: var(--measure);
-}
 
 .platforms {
   display: flex;
@@ -352,10 +303,6 @@ main {
 .platforms-note {
   margin: 1.15rem 0 0;
   font-size: 0.88rem;
-  color: var(--ink-faint);
-}
-
-.platforms-note .zh {
   color: var(--ink-muted);
 }
 
@@ -376,21 +323,12 @@ main {
 .coming-soon {
   margin: 0;
   text-align: center;
-}
-
-.coming-soon .zh {
   font-family: var(--font-display);
   font-size: 1.45rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  color: var(--silver-bright);
-}
-
-.coming-soon .en {
   font-style: italic;
-  font-family: var(--font-display);
   letter-spacing: 0.16em;
-  color: var(--ink-muted);
+  color: var(--silver-bright);
 }
 
 /* ——— Contact ——— */
@@ -470,10 +408,6 @@ main {
   margin: 0;
 }
 
-.fineprint .en {
-  margin-top: 0.15rem;
-}
-
 /* ——— Motion ——— */
 
 @media (prefers-reduced-motion: reduce) {
@@ -505,13 +439,14 @@ main {
     margin-bottom: 1.3rem;
   }
 
-  .hero-wordmark {
-    width: min(9.5rem, 60%);
+  .hero h1 {
+    letter-spacing: 0.12em;
+    text-indent: 0.12em;
   }
 
-  .hero h1 .zh {
-    letter-spacing: 0.26em;
-    text-indent: 0.26em;
+  .tagline {
+    letter-spacing: 0.28em;
+    text-indent: 0.28em;
   }
 
   .social {
@@ -546,17 +481,4 @@ main {
 @media (max-width: 400px) {
   .brand-name { display: none; }
   .brand-mark { width: 2.85rem; }
-}
-
-/* Hero tagline: English only, wide tracking */
-.lede .en.tagline {
-  margin-top: 0;
-  font-size: clamp(0.95rem, 2.2vw, 1.15rem);
-  font-weight: 400;
-  letter-spacing: 0.42em;
-  text-transform: uppercase;
-  margin-right: -0.42em;
-  color: var(--ink);
-  opacity: 0.82;
-  white-space: nowrap;
 }
