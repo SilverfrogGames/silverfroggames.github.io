@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SILVERFROG.GAMES</title>
-  <meta name="description" content="Silverfrog is an independent game studio. Releases are planned for Steam, the App Store, Google Play, WeChat mini-games, and Douyin mini-games.">
+  <meta name="description" content="Silverfrog is an independent game studio. Come play on itch.io and Steam.">
   <meta name="theme-color" content="#0b0d10">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://silverfrog.games/">
@@ -17,7 +17,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://silverfrog.games/">
   <meta property="og:title" content="SILVERFROG.GAMES">
-  <meta property="og:description" content="Silverfrog is an independent game studio. Releases are planned for Steam, the App Store, Google Play, WeChat mini-games, and Douyin mini-games.">
+  <meta property="og:description" content="Silverfrog is an independent game studio. Come play on itch.io and Steam.">
   <meta property="og:image" content="https://silverfrog.games/assets/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SILVERFROG.GAMES">
-  <meta name="twitter:description" content="Silverfrog is an independent game studio. Releases are planned for Steam, the App Store, Google Play, WeChat mini-games, and Douyin mini-games.">
+  <meta name="twitter:description" content="Silverfrog is an independent game studio. Come play on itch.io and Steam.">
   <meta name="twitter:image" content="https://silverfrog.games/assets/og-image.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,22 +64,73 @@
     <section class="section" id="about" aria-labelledby="about-label">
       <h2 class="section-label" id="about-label">About</h2>
       <p class="intro">
-        Silverfrog is an independent game studio. Releases are planned for Steam, <span class="nowrap">the App Store</span>, <span class="nowrap">Google Play</span>, <span class="nowrap">WeChat mini-games</span>, and <span class="nowrap">Douyin mini-games</span>.
+        Silverfrog is an independent game studio. Come play on itch.io and Steam.
       </p>
-      <ul class="platforms" aria-label="Planned platforms">
-        <li>Steam</li>
-        <li>App Store</li>
-        <li>Google Play</li>
-        <li>WeChat Mini Games</li>
-        <li>Douyin Mini Games</li>
+      <ul class="platforms" aria-label="Platforms">
+        <li><a href="https://silverfrog.itch.io" rel="noopener noreferrer" target="_blank">itch.io</a></li>
+        <li><span>Steam</span></li>
       </ul>
-      <p class="platforms-note">Planned platforms — not yet available.</p>
+      <p class="platforms-note">More platforms later.</p>
     </section>
 
     <section class="section" id="works" aria-labelledby="works-label">
       <h2 class="section-label" id="works-label">Works</h2>
-      <div class="coming-frame">
-        <p class="coming-soon">Coming soon</p>
+      <!--
+        Works cards. Duplicate an article to add a game. Delete one to remove it.
+        One column on small screens, two columns from 641px up. A single card
+        stays a modest width instead of stretching across the row.
+
+        To finish a card when the game is ready:
+        1. Put final cover art in assets/covers/ and point the img src at it.
+           The current SVGs are labeled placeholders. Replace them. Do not
+           draw a fake screenshot into the placeholder.
+        2. Edit the title (h3.game-title), pitch (p.game-pitch), and jam tag
+           (p.game-tag). Remove the tag if the game is not from a jam.
+        3. Remove p.game-status once the game is out.
+        4. Uncomment the links in div.game-links and replace PASTE_ITCH_URL
+           and PASTE_STEAM_URL. Leave a link commented out until that URL
+           exists. Studio page for the real itch.io URLs:
+           https://silverfrog.itch.io
+      -->
+      <div class="works-grid">
+        <article class="game-card">
+          <div class="game-cover">
+            <img src="assets/covers/leave-a-light-on-placeholder.svg" width="800" height="500" alt="Placeholder cover for Leave a Light On">
+            <p class="game-status"><time datetime="2026-12-15">Coming Dec 15</time></p>
+          </div>
+          <div class="game-body">
+            <p class="game-tag">Cocoa Break Jam</p>
+            <h3 class="game-title">Leave a Light On</h3>
+            <p class="game-pitch">A cozy Unpacking-style tidying game.</p>
+            <!--
+              Links stay commented out until the real URLs exist.
+              <div class="game-links">
+                <a class="game-link" href="PASTE_ITCH_URL">Play on itch.io</a>
+                <a class="game-link" href="PASTE_STEAM_URL">Wishlist on Steam</a>
+              </div>
+            -->
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="game-cover">
+            <img src="assets/covers/heavy-snow-placeholder.svg" width="800" height="500" alt="Placeholder cover for Heavy Snow">
+            <p class="game-status"><time datetime="2026-12-15">Coming Dec 15</time></p>
+          </div>
+          <div class="game-body">
+            <p class="game-tag">GameDev.tv Holiday Jam</p>
+            <h3 class="game-title">Heavy Snow</h3>
+            <!-- Stand-in pitch. Replace it when the final line is ready. -->
+            <p class="game-pitch">A holiday jam game, almost ready to play.</p>
+            <!--
+              Links stay commented out until the real URLs exist.
+              <div class="game-links">
+                <a class="game-link" href="PASTE_ITCH_URL">Play on itch.io</a>
+                <a class="game-link" href="PASTE_STEAM_URL">Wishlist on Steam</a>
+              </div>
+            -->
+          </div>
+        </article>
       </div>
     </section>
 
