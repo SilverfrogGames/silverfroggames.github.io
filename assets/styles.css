@@ -1,4 +1,4 @@
-/* SILVERFROG.GAME
+/* SILVERFROG.GAMES
    Dark, quiet, a little playful. No trackers. */
 
 :root {
@@ -228,6 +228,17 @@ main {
 .hero h1 {
   margin: 0;
   width: min(34rem, 88%);
+}
+
+.hero h1.missing-title {
+  width: auto;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.25;
+  text-transform: uppercase;
 }
 
 .hero-lockup {
