@@ -79,36 +79,45 @@
         Works cards. Duplicate an article to add a game. Delete one to remove it.
         One column on small screens, two columns from 641px up. A single card
         stays a modest width instead of stretching across the row.
+        Cover frames use the Leave a Light On art ratio (1260 / 1000) so that
+        picture is not cropped. Placeholder SVGs are letterboxed inside it.
+
+        Leave a Light On (寒山燈) is live on itch.io.
+        Heavy Snow is still pending: Coming Dec 15, placeholder cover, links
+        commented out.
 
         To finish a card when the game is ready:
         1. Put final cover art in assets/covers/ and point the img src at it.
-           The current SVGs are labeled placeholders. Replace them. Do not
-           draw a fake screenshot into the placeholder.
+           Match this aspect ratio when you can, so the picture is not cropped.
+           Placeholder SVGs are labeled as such. Replace them. Do not draw a
+           fake screenshot into the placeholder.
         2. Edit the title (h3.game-title), pitch (p.game-pitch), and jam tag
-           (p.game-tag). Remove the tag if the game is not from a jam.
-        3. Remove p.game-status once the game is out.
-        4. Uncomment the links in div.game-links and replace PASTE_ITCH_URL
-           and PASTE_STEAM_URL. Leave a link commented out until that URL
-           exists. Studio page for the real itch.io URLs:
-           https://silverfrog.itch.io
+           (p.game-tag). The jam name can be a link. Remove the tag if the
+           game is not from a jam. If a Chinese title is mentioned, use
+           Traditional Chinese.
+        3. Set p.game-status to Out now when the game is playable, or a short
+           Coming date while it is pending.
+        4. Uncomment the links in div.game-links and set the real URLs.
+           Leave a link commented out until that URL exists.
+           Studio page: https://silverfrog.itch.io
       -->
       <div class="works-grid">
         <article class="game-card">
           <div class="game-cover">
-            <img src="assets/covers/leave-a-light-on-placeholder.svg" width="800" height="500" alt="Placeholder cover for Leave a Light On">
-            <p class="game-status"><time datetime="2026-12-15">Coming Dec 15</time></p>
+            <img src="assets/covers/leave-a-light-on.webp" width="1260" height="1000" alt="Cover art for Leave a Light On (寒山燈): a traveler walks through the snow toward a lit mountain cabin.">
+            <p class="game-status">Out now</p>
           </div>
           <div class="game-body">
-            <p class="game-tag">Cocoa Break Jam</p>
+            <p class="game-tag"><a href="https://itch.io/jam/cocoa-break-jam-2026/rate/5590018" rel="noopener noreferrer" target="_blank">Cocoa Break Jam 2026</a></p>
             <h3 class="game-title">Leave a Light On</h3>
-            <p class="game-pitch">A cozy Unpacking-style tidying game.</p>
-            <!--
-              Links stay commented out until the real URLs exist.
-              <div class="game-links">
-                <a class="game-link" href="PASTE_ITCH_URL">Play on itch.io</a>
+            <p class="game-pitch">Unpack a snowbound mountain cabin for each traveler climbing toward the immortals — and leave a light on for them.</p>
+            <div class="game-links">
+              <a class="game-link" href="https://silverfrog.itch.io/leave-a-light-on" rel="noopener noreferrer" target="_blank">Play on itch.io</a>
+              <!--
+                Wishlist link stays commented out until the Steam URL exists.
                 <a class="game-link" href="PASTE_STEAM_URL">Wishlist on Steam</a>
-              </div>
-            -->
+              -->
+            </div>
           </div>
         </article>
 
