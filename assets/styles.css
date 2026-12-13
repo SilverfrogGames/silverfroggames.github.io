@@ -362,10 +362,6 @@ main {
   object-fit: cover;
 }
 
-.game-cover img[src$=".svg"] {
-  object-fit: contain;
-}
-
 .game-status {
   position: absolute;
   left: 0.75rem;
@@ -382,12 +378,6 @@ main {
   line-height: 1.2;
   text-transform: uppercase;
   color: var(--silver-bright);
-}
-
-.game-status time {
-  font: inherit;
-  letter-spacing: inherit;
-  color: inherit;
 }
 
 .game-body {

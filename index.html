@@ -79,18 +79,17 @@
         Works cards. Duplicate an article to add a game. Delete one to remove it.
         One column on small screens, two columns from 641px up. A single card
         stays a modest width instead of stretching across the row.
-        Cover frames use the Leave a Light On art ratio (1260 / 1000) so that
-        picture is not cropped. Placeholder SVGs are letterboxed inside it.
+        Cover frames use a 1260 / 1000 ratio. Both current covers match it,
+        so neither picture is cropped.
 
-        Leave a Light On (寒山燈) is live on itch.io.
-        Heavy Snow is still pending: Coming Dec 15, placeholder cover, links
-        commented out.
+        Both jam games are filled in and ready for review:
+        Leave a Light On (寒山燈) — https://silverfrog.itch.io/leave-a-light-on
+        Heavy Snow (重雪) — https://silverfrog.itch.io/heavy-snow
+        Wishlist on Steam stays commented out on both cards until those URLs exist.
 
-        To finish a card when the game is ready:
-        1. Put final cover art in assets/covers/ and point the img src at it.
-           Match this aspect ratio when you can, so the picture is not cropped.
-           Placeholder SVGs are labeled as such. Replace them. Do not draw a
-           fake screenshot into the placeholder.
+        To add or update a card:
+        1. Put cover art in assets/covers/ and point the img src at it.
+           Match the 1260 / 1000 frame when you can, so the picture is not cropped.
         2. Edit the title (h3.game-title), pitch (p.game-pitch), and jam tag
            (p.game-tag). The jam name can be a link. Remove the tag if the
            game is not from a jam. If a Chinese title is mentioned, use
@@ -123,21 +122,20 @@
 
         <article class="game-card">
           <div class="game-cover">
-            <img src="assets/covers/heavy-snow-placeholder.svg" width="800" height="500" alt="Placeholder cover for Heavy Snow">
-            <p class="game-status"><time datetime="2026-12-15">Coming Dec 15</time></p>
+            <img src="assets/covers/heavy-snow.webp" width="630" height="500" alt="Cover art for Heavy Snow (重雪): a character stands in a glowing snowfield under the title Heavy Snow.">
+            <p class="game-status">Out now</p>
           </div>
           <div class="game-body">
-            <p class="game-tag">GameDev.tv Holiday Jam</p>
+            <p class="game-tag"><a href="https://itch.io/jam/gamedevtv-holiday-jam-2026/rate/5593367" rel="noopener noreferrer" target="_blank">GameDev.tv Holiday Jam 2026</a></p>
             <h3 class="game-title">Heavy Snow</h3>
-            <!-- Stand-in pitch. Replace it when the final line is ready. -->
-            <p class="game-pitch">A holiday jam game, almost ready to play.</p>
-            <!--
-              Links stay commented out until the real URLs exist.
-              <div class="game-links">
-                <a class="game-link" href="PASTE_ITCH_URL">Play on itch.io</a>
+            <p class="game-pitch">The more treasure you carry, the deeper you sink. A survivors-like where Snowed In turns the fight into a card stand.</p>
+            <div class="game-links">
+              <a class="game-link" href="https://silverfrog.itch.io/heavy-snow" rel="noopener noreferrer" target="_blank">Play on itch.io</a>
+              <!--
+                Wishlist link stays commented out until the Steam URL exists.
                 <a class="game-link" href="PASTE_STEAM_URL">Wishlist on Steam</a>
-              </div>
-            -->
+              -->
+            </div>
           </div>
         </article>
       </div>
