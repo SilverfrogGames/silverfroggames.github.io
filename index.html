@@ -99,11 +99,21 @@
         4. Uncomment the links in div.game-links and set the real URLs.
            Leave a link commented out until that URL exists.
            Studio page: https://silverfrog.itch.io
+        5. Optional trailer: add a button (or cover control) with
+           data-trailer-src, data-trailer-title, and data-trailer-poster.
+           The shared dialog at the bottom of the page reads those
+           attributes and does not load the file until the control is used.
+           Put the video in assets/videos/.
+           Leave a Light On (寒山燈) uses
+           assets/videos/leave-a-light-on-trailer.mp4.
       -->
       <div class="works-grid">
         <article class="game-card">
           <div class="game-cover">
             <img src="assets/covers/leave-a-light-on.webp" width="1260" height="1000" alt="Cover art for Leave a Light On (寒山燈): a traveler walks through the snow toward a lit mountain cabin.">
+            <button type="button" class="cover-play" data-trailer-src="assets/videos/leave-a-light-on-trailer.mp4" data-trailer-title="Leave a Light On" data-trailer-poster="assets/covers/leave-a-light-on.webp" aria-label="Watch the Leave a Light On trailer" aria-haspopup="dialog" aria-controls="trailer-dialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.2 6.4v11.2L18.2 12 9.2 6.4z"/></svg>
+            </button>
             <p class="game-status">Out now</p>
           </div>
           <div class="game-body">
@@ -112,6 +122,10 @@
             <p class="game-pitch">Unpack a snowbound mountain cabin for each traveler climbing toward the immortals — and leave a light on for them.</p>
             <div class="game-links">
               <a class="game-link" href="https://silverfrog.itch.io/leave-a-light-on" rel="noopener noreferrer" target="_blank">Play on itch.io</a>
+              <button type="button" class="game-link trailer-link" data-trailer-src="assets/videos/leave-a-light-on-trailer.mp4" data-trailer-title="Leave a Light On" data-trailer-poster="assets/covers/leave-a-light-on.webp" aria-haspopup="dialog" aria-controls="trailer-dialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.2 6.4v11.2L18.2 12 9.2 6.4z"/></svg>
+                Watch trailer
+              </button>
               <!--
                 Wishlist link stays commented out until the Steam URL exists.
                 <a class="game-link" href="PASTE_STEAM_URL">Wishlist on Steam</a>
@@ -185,5 +199,19 @@
     <p class="fineprint"><img class="footer-lockup" src="assets/logo-wordmark-games.svg" width="7034" height="421" alt="SILVERFROG.GAMES"></p>
     <p class="fineprint">silverfrog.games</p>
   </footer>
+
+  <dialog class="trailer-dialog" id="trailer-dialog" aria-labelledby="trailer-dialog-title">
+    <div class="trailer-panel">
+      <div class="trailer-header">
+        <div class="trailer-heading">
+          <p class="trailer-kicker">Trailer</p>
+          <h2 id="trailer-dialog-title" class="trailer-title">Trailer</h2>
+        </div>
+        <button type="button" class="trailer-close" data-trailer-close>Close</button>
+      </div>
+      <video class="trailer-video" id="trailer-video" controls playsinline preload="none" poster="assets/covers/leave-a-light-on.webp" width="1280" height="720"></video>
+    </div>
+  </dialog>
+  <script src="assets/trailer.js"></script>
 </body>
 </html>

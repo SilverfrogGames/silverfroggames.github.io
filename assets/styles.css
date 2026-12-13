@@ -69,7 +69,9 @@ a:hover {
 a:focus-visible,
 .nav-links a:focus-visible,
 .social a:focus-visible,
-.email:focus-visible {
+.email:focus-visible,
+.game-link:focus-visible,
+.trailer-close:focus-visible {
   outline: 2px solid var(--silver);
   outline-offset: 4px;
   border-radius: 4px;
@@ -364,6 +366,7 @@ main {
 
 .game-status {
   position: absolute;
+  z-index: 2;
   left: 0.75rem;
   bottom: 0.75rem;
   margin: 0;
@@ -438,6 +441,7 @@ main {
 .game-link {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
   padding: 0.42rem 0.78rem;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
@@ -450,12 +454,169 @@ main {
   letter-spacing: 0.08em;
   line-height: 1.2;
   text-transform: uppercase;
+  white-space: nowrap;
+}
+
+button.game-link {
+  margin: 0;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
 .game-link:hover {
   color: var(--silver-bright);
   border-color: var(--silver);
   text-decoration: none;
+}
+
+.trailer-link {
+  border-color: var(--line);
+  color: var(--ink-muted);
+}
+
+.trailer-link svg {
+  width: 0.62rem;
+  height: 0.62rem;
+  margin-right: 0.38rem;
+  flex: 0 0 auto;
+}
+
+.cover-play {
+  position: absolute;
+  z-index: 1;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(243, 246, 249, 0.72);
+  border-radius: 50%;
+  background: rgba(11, 13, 16, 0.46);
+  color: var(--silver-bright);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.cover-play svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-left: 0.12rem;
+}
+
+.cover-play:hover,
+.game-cover:hover .cover-play {
+  background: rgba(11, 13, 16, 0.78);
+  border-color: var(--silver-bright);
+}
+
+.cover-play:focus-visible {
+  outline: 2px solid var(--silver-bright);
+  outline-offset: 3px;
+  background: rgba(11, 13, 16, 0.78);
+}
+
+/* ——— Trailer ——— */
+
+.trailer-dialog {
+  width: min(48rem, calc(100% - 2rem));
+  max-width: calc(100% - 2rem);
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  color: var(--ink);
+  box-shadow: 0 1.5rem 4.5rem rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.trailer-dialog::backdrop {
+  background: rgba(5, 7, 9, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.trailer-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.trailer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.trailer-heading {
+  min-width: 0;
+}
+
+.trailer-kicker {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.trailer-title {
+  margin: 0.12rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  color: var(--silver-bright);
+}
+
+.trailer-close {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0.38rem 0.72rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--silver);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.trailer-close:hover {
+  color: var(--silver-bright);
+  border-color: var(--silver);
+}
+
+.trailer-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  object-fit: contain;
+  color-scheme: dark;
+}
+
+body.trailer-open {
+  overflow: hidden;
 }
 
 @media (min-width: 641px) {
@@ -556,7 +717,8 @@ main {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .logo-mark { animation: none; }
-  .game-card { transition: none; }
+  .game-card,
+  .cover-play { transition: none; }
 }
 
 /* ——— Responsive ——— */
@@ -614,6 +776,20 @@ main {
   .site-footer {
     margin-top: 2.5rem;
     flex-direction: column;
+  }
+
+  .trailer-dialog {
+    width: min(48rem, calc(100% - 1.25rem));
+    max-width: calc(100% - 1.25rem);
+  }
+
+  .trailer-header {
+    padding: 0.7rem 0.75rem;
+  }
+
+  .game-link {
+    padding: 0.4rem 0.62rem;
+    letter-spacing: 0.06em;
   }
 }
 
