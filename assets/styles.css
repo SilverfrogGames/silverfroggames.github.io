@@ -383,6 +383,12 @@ main {
   color: var(--silver-bright);
 }
 
+/* Leave a Light On's title fills the bottom of the frame, so the pill
+   sits just above those letters, on the dark snow. */
+.game-status-above-title {
+  bottom: 15%;
+}
+
 .game-body {
   display: flex;
   flex-direction: column;
@@ -486,7 +492,8 @@ button.game-link {
   position: absolute;
   z-index: 1;
   right: 0.75rem;
-  bottom: 0.75rem;
+  /* Clear of the bottom title, on the empty cabin floor. */
+  bottom: 15%;
   display: grid;
   place-items: center;
   width: 2.65rem;
