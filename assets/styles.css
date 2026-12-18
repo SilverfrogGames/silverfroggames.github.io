@@ -351,17 +351,17 @@ main {
   border-color: var(--line-strong);
 }
 
+/* Each cover keeps its own ratio (1260×1000 or 16:9) and is not cropped,
+   so title lettering and key art stay inside the frame. */
 .game-cover {
   position: relative;
-  aspect-ratio: 1260 / 1000;
   background: #12151a;
   border-bottom: 1px solid var(--line);
 }
 
 .game-cover img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
 }
 
 .game-status {
@@ -387,6 +387,22 @@ main {
    sits just above those letters, on the dark snow. */
 .game-status-above-title {
   bottom: 15%;
+}
+
+/* The 16:9 banners set their titles along the edges, so the pill sits
+   with the card meta instead of covering the artwork. */
+.game-status-inline {
+  position: static;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  align-self: flex-start;
+  margin: 0;
+}
+
+.tag-keep {
+  white-space: nowrap;
 }
 
 .game-body {
