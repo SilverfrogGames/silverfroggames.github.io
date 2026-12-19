@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SILVERFROG.GAMES</title>
-  <meta name="description" content="Silverfrog is an independent game studio. Come play on itch.io and Steam.">
+  <meta name="description" content="SilverFrog.Games is an independent game studio. Come play on itch.io and Steam.">
   <meta name="theme-color" content="#0b0d10">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://silverfrog.games/">
@@ -17,7 +17,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://silverfrog.games/">
   <meta property="og:title" content="SILVERFROG.GAMES">
-  <meta property="og:description" content="Silverfrog is an independent game studio. Come play on itch.io and Steam.">
+  <meta property="og:description" content="SilverFrog.Games is an independent game studio. Come play on itch.io and Steam.">
   <meta property="og:image" content="https://silverfrog.games/assets/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SILVERFROG.GAMES">
-  <meta name="twitter:description" content="Silverfrog is an independent game studio. Come play on itch.io and Steam.">
+  <meta name="twitter:description" content="SilverFrog.Games is an independent game studio. Come play on itch.io and Steam.">
   <meta name="twitter:image" content="https://silverfrog.games/assets/og-image.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,7 +64,7 @@
     <section class="section" id="about" aria-labelledby="about-label">
       <h2 class="section-label" id="about-label">About</h2>
       <p class="intro">
-        Silverfrog is an independent game studio. Come play on itch.io and Steam.
+        SilverFrog.Games is an independent game studio. Come play on itch.io and Steam.
       </p>
       <ul class="platforms" aria-label="Platforms">
         <li><a href="https://silverfrog.itch.io" rel="noopener noreferrer" target="_blank">itch.io</a></li>
@@ -79,17 +79,22 @@
         Works cards. Duplicate an article to add a game. Delete one to remove it.
         One column on small screens, two columns from 641px up. A single card
         stays a modest width instead of stretching across the row.
-        Cover frames use a 1260 / 1000 ratio. Both current covers match it,
-        so neither picture is cropped.
+        Covers are shown in full at their own aspect ratio, so title lettering
+        and key art are not cropped. Leave a Light On and Heavy Snow are
+        1260×1000. One Line Exorcist and Grandma's Fridge Magnets are 16:9.
+        Same-ratio covers share a row so the two columns line up.
 
-        Both jam games are filled in and ready for review:
+        Jam games:
         Leave a Light On (寒山燈) — https://silverfrog.itch.io/leave-a-light-on
         Heavy Snow (重雪) — https://silverfrog.itch.io/heavy-snow
-        Wishlist on Steam stays commented out on both cards until those URLs exist.
+        One Line Exorcist — https://opengame.io/g/wwt95bdu7u
+        Grandma's Fridge Magnets — https://opengame.io/g/2vh5vtze3y
+        Wishlist on Steam stays commented out on the itch.io cards until those URLs exist.
 
         To add or update a card:
         1. Put cover art in assets/covers/ and point the img src at it.
-           Match the 1260 / 1000 frame when you can, so the picture is not cropped.
+           The frame follows the picture. Do not crop a 16:9 banner down
+           to 1260×1000, or the title and key art will be cut off.
         2. Edit the title (h3.game-title), pitch (p.game-pitch), and jam tag
            (p.game-tag). The jam name can be a link. Remove the tag if the
            game is not from a jam. If a Chinese title is mentioned, use
@@ -149,6 +154,36 @@
                 Wishlist link stays commented out until the Steam URL exists.
                 <a class="game-link" href="PASTE_STEAM_URL">Wishlist on Steam</a>
               -->
+            </div>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="game-cover">
+            <img src="assets/covers/one-line-exorcist.webp" width="1280" height="720" alt="Cover art for One Line Exorcist: a girl in a blue robe and cracked white mask holds a paper lantern, traced by one glowing stroke, beside the title One Line Exorcist.">
+          </div>
+          <div class="game-body">
+            <p class="game-status game-status-inline">Out now</p>
+            <p class="game-tag">OpenGame Game Jam #1 · <span class="tag-keep">Puzzle &amp; Casual</span></p>
+            <h3 class="game-title">One Line Exorcist</h3>
+            <p class="game-pitch">A Chinese horror short drama. Seal every ghost with one unbroken stroke.</p>
+            <div class="game-links">
+              <a class="game-link" href="https://opengame.io/g/wwt95bdu7u" rel="noopener noreferrer" target="_blank">Play on OpenGame</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="game-cover">
+            <img src="assets/covers/grandmas-fridge-magnets.webp" width="1280" height="720" alt="Cover art for Grandma's Fridge Magnets: two fridge doors labeled The World and Home, covered in souvenir magnets, above the title Grandma's Fridge Magnets.">
+          </div>
+          <div class="game-body">
+            <p class="game-status game-status-inline">Out now</p>
+            <p class="game-tag">OpenGame Game Jam #1 · <span class="tag-keep">Puzzle &amp; Casual</span></p>
+            <h3 class="game-title">Grandma's Fridge Magnets</h3>
+            <p class="game-pitch">Three boxes. Two doors. One secret she never told.</p>
+            <div class="game-links">
+              <a class="game-link" href="https://opengame.io/g/2vh5vtze3y" rel="noopener noreferrer" target="_blank">Play on OpenGame</a>
             </div>
           </div>
         </article>
