@@ -79,10 +79,9 @@
         Works cards. Duplicate an article to add a game. Delete one to remove it.
         One column on small screens, two columns from 641px up. A single card
         stays a modest width instead of stretching across the row.
-        Covers are shown in full at their own aspect ratio, so title lettering
-        and key art are not cropped. Leave a Light On and Heavy Snow are
-        1260×1000. One Line Exorcist and Grandma's Fridge Magnets are 16:9.
-        Same-ratio covers share a row so the two columns line up.
+        Covers are 16:9 promotional banners and are shown in full, so title
+        lettering and key art are not cropped. All four cards share the same
+        cover ratio so the two columns line up.
 
         Jam games:
         Leave a Light On (寒山燈) — https://silverfrog.itch.io/leave-a-light-on
@@ -93,14 +92,14 @@
 
         To add or update a card:
         1. Put cover art in assets/covers/ and point the img src at it.
-           The frame follows the picture. Do not crop a 16:9 banner down
-           to 1260×1000, or the title and key art will be cut off.
+           Keep banners at 16:9. Do not crop the title or key art.
         2. Edit the title (h3.game-title), pitch (p.game-pitch), and jam tag
            (p.game-tag). The jam name can be a link. Remove the tag if the
            game is not from a jam. If a Chinese title is mentioned, use
            Traditional Chinese.
-        3. Set p.game-status to Out now when the game is playable, or a short
-           Coming date while it is pending.
+        3. Set p.game-status.game-status-inline in .game-body to Out now when
+           the game is playable, or a short Coming date while it is pending.
+           Keep the pill in the card meta so it does not cover the artwork.
         4. Uncomment the links in div.game-links and set the real URLs.
            Leave a link commented out until that URL exists.
            Studio page: https://silverfrog.itch.io
@@ -115,19 +114,19 @@
       <div class="works-grid">
         <article class="game-card">
           <div class="game-cover">
-            <img src="assets/covers/leave-a-light-on-v2.webp" width="1260" height="1000" alt="Cover art for Leave a Light On (寒山燈): a traveler in a straw hat and red scarf stands in falling snow beside a warmly lit cabin, under the title Leave a Light On.">
-            <button type="button" class="cover-play" data-trailer-src="assets/videos/leave-a-light-on-trailer.mp4" data-trailer-title="Leave a Light On" data-trailer-poster="assets/covers/leave-a-light-on-v2.webp" aria-label="Watch the Leave a Light On trailer" aria-haspopup="dialog" aria-controls="trailer-dialog">
+            <img src="assets/covers/leave-a-light-on-v3.webp" width="1600" height="900" alt="Cover art for Leave a Light On (寒山燈): a traveler in a straw hat and red scarf stands in falling snow beside a lantern-lit mountain cabin, under the title Leave a Light On.">
+            <button type="button" class="cover-play" data-trailer-src="assets/videos/leave-a-light-on-trailer.mp4" data-trailer-title="Leave a Light On" data-trailer-poster="assets/covers/leave-a-light-on-v3.webp" aria-label="Watch the Leave a Light On trailer" aria-haspopup="dialog" aria-controls="trailer-dialog">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.2 6.4v11.2L18.2 12 9.2 6.4z"/></svg>
             </button>
-            <p class="game-status game-status-above-title">Out now</p>
           </div>
           <div class="game-body">
+            <p class="game-status game-status-inline">Out now</p>
             <p class="game-tag"><a href="https://itch.io/jam/cocoa-break-jam-2026/rate/5590018" rel="noopener noreferrer" target="_blank">Cocoa Break Jam 2026</a></p>
             <h3 class="game-title">Leave a Light On</h3>
             <p class="game-pitch">Unpack a snowbound mountain cabin for each traveler climbing toward the immortals — and leave a light on for them.</p>
             <div class="game-links">
               <a class="game-link" href="https://silverfrog.itch.io/leave-a-light-on" rel="noopener noreferrer" target="_blank">Play on itch.io</a>
-              <button type="button" class="game-link trailer-link" data-trailer-src="assets/videos/leave-a-light-on-trailer.mp4" data-trailer-title="Leave a Light On" data-trailer-poster="assets/covers/leave-a-light-on-v2.webp" aria-haspopup="dialog" aria-controls="trailer-dialog">
+              <button type="button" class="game-link trailer-link" data-trailer-src="assets/videos/leave-a-light-on-trailer.mp4" data-trailer-title="Leave a Light On" data-trailer-poster="assets/covers/leave-a-light-on-v3.webp" aria-haspopup="dialog" aria-controls="trailer-dialog">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.2 6.4v11.2L18.2 12 9.2 6.4z"/></svg>
                 Watch trailer
               </button>
@@ -141,10 +140,10 @@
 
         <article class="game-card">
           <div class="game-cover">
-            <img src="assets/covers/heavy-snow-v2.webp" width="1260" height="1000" alt="Cover art for Heavy Snow (重雪): a hero with a lantern stands in a glowing orb among monsters, above three cards, under the title Heavy Snow and the line The more you carry, the deeper you sink.">
-            <p class="game-status">Out now</p>
+            <img src="assets/covers/heavy-snow-v3.webp" width="1600" height="900" alt="Cover art for Heavy Snow (重雪): a hooded hero with glowing eyes runs through snow among spirits and bats, holding three crackling cards, under the title Heavy Snow.">
           </div>
           <div class="game-body">
+            <p class="game-status game-status-inline">Out now</p>
             <p class="game-tag"><a href="https://itch.io/jam/gamedevtv-holiday-jam-2026/rate/5593367" rel="noopener noreferrer" target="_blank">GameDev.tv Holiday Jam 2026</a></p>
             <h3 class="game-title">Heavy Snow</h3>
             <p class="game-pitch">The more treasure you carry, the deeper you sink. A survivors-like where being snowed in turns the fight into a card stand.</p>
@@ -160,7 +159,7 @@
 
         <article class="game-card">
           <div class="game-cover">
-            <img src="assets/covers/one-line-exorcist.webp" width="1280" height="720" alt="Cover art for One Line Exorcist: a girl in a blue robe and cracked white mask holds a paper lantern, traced by one glowing stroke, beside the title One Line Exorcist.">
+            <img src="assets/covers/one-line-exorcist-v2.webp" width="1600" height="900" alt="Cover art for One Line Exorcist (符魔): an exorcist seen from behind draws one glowing line toward a cracked-mask spirit, under the title One Line Exorcist.">
           </div>
           <div class="game-body">
             <p class="game-status game-status-inline">Out now</p>
@@ -175,7 +174,7 @@
 
         <article class="game-card">
           <div class="game-cover">
-            <img src="assets/covers/grandmas-fridge-magnets.webp" width="1280" height="720" alt="Cover art for Grandma's Fridge Magnets: two fridge doors labeled The World and Home, covered in souvenir magnets, above the title Grandma's Fridge Magnets.">
+            <img src="assets/covers/grandmas-fridge-magnets-v2.webp" width="1600" height="900" alt="Cover art for Grandma's Fridge Magnets (奶奶的冰箱貼): a hand places a tram magnet on a pale blue fridge beside dim sum, an egg tart, and a teapot, under the title Grandma's Fridge Magnets.">
           </div>
           <div class="game-body">
             <p class="game-status game-status-inline">Out now</p>
@@ -244,7 +243,7 @@
         </div>
         <button type="button" class="trailer-close" data-trailer-close>Close</button>
       </div>
-      <video class="trailer-video" id="trailer-video" controls playsinline preload="none" poster="assets/covers/leave-a-light-on-v2.webp" width="1280" height="720"></video>
+      <video class="trailer-video" id="trailer-video" controls playsinline preload="none" poster="assets/covers/leave-a-light-on-v3.webp" width="1280" height="720"></video>
     </div>
   </dialog>
   <script src="assets/trailer.js"></script>
