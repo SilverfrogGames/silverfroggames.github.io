@@ -351,24 +351,24 @@ main {
   border-color: var(--line-strong);
 }
 
-/* Each cover keeps its own ratio (1260×1000 or 16:9) and is not cropped,
-   so title lettering and key art stay inside the frame. */
+/* All four covers are 16:9 banners and are shown in full, so title
+   lettering and key art stay inside the frame. */
 .game-cover {
   position: relative;
+  aspect-ratio: 16 / 9;
   background: #12151a;
   border-bottom: 1px solid var(--line);
+  overflow: hidden;
 }
 
 .game-cover img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
 }
 
 .game-status {
-  position: absolute;
-  z-index: 2;
-  left: 0.75rem;
-  bottom: 0.75rem;
   margin: 0;
   padding: 0.32rem 0.7rem;
   border-radius: 999px;
@@ -383,22 +383,9 @@ main {
   color: var(--silver-bright);
 }
 
-/* Leave a Light On's title fills the bottom of the frame, so the pill
-   sits just above those letters, on the dark snow. */
-.game-status-above-title {
-  bottom: 15%;
-}
-
-/* The 16:9 banners set their titles along the edges, so the pill sits
-   with the card meta instead of covering the artwork. */
+/* Status pills sit with the card meta so they never cover the 16:9 artwork. */
 .game-status-inline {
-  position: static;
-  top: auto;
-  right: auto;
-  bottom: auto;
-  left: auto;
   align-self: flex-start;
-  margin: 0;
 }
 
 .tag-keep {
@@ -508,8 +495,8 @@ button.game-link {
   position: absolute;
   z-index: 1;
   right: 0.75rem;
-  /* Clear of the bottom title, on the empty cabin floor. */
-  bottom: 15%;
+  /* Bottom-right snow, clear of the title, traveler, and lantern. */
+  bottom: 0.75rem;
   display: grid;
   place-items: center;
   width: 2.65rem;
