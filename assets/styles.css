@@ -682,6 +682,7 @@ body.trailer-open {
 @media (min-width: 641px) {
   .works-grid {
     grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 1fr;
   }
 
   .works-grid:has(> :only-child) {
