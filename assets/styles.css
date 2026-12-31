@@ -92,6 +92,18 @@ a:focus-visible,
   top: 1rem;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ——— Header ——— */
 
 .site-header {
@@ -112,7 +124,7 @@ a:focus-visible,
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
+  flex: 0 0 auto;
   color: inherit;
   text-decoration: none;
 }
@@ -122,16 +134,11 @@ a:focus-visible,
   text-decoration: none;
 }
 
-.brand-mark {
-  width: 2.55rem;
-  height: auto;
-  flex: 0 0 auto;
-}
-
-.brand-lockup {
+.brand-nav {
   display: block;
-  height: 0.72rem;
+  height: 32px;
   width: auto;
+  max-width: none;
 }
 
 .nav-links {
@@ -207,18 +214,11 @@ main {
   place-items: center;
 }
 
-.logo-wrap::before {
-  content: "";
-  position: absolute;
-  inset: -12% -8%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse 70% 65% at 50% 50%, var(--glow), transparent 70%);
-  pointer-events: none;
-}
-
 .logo-mark {
   width: 100%;
   height: auto;
+  min-width: 24px;
+  min-height: 24px;
   position: relative;
   z-index: 1;
   animation: drift 8s ease-in-out infinite;
@@ -234,6 +234,17 @@ main {
   width: min(34rem, 88%);
 }
 
+.hero h1.visually-hidden {
+  width: 1px;
+}
+
+.hero-stacked {
+  display: block;
+  width: min(400px, 100%);
+  max-width: 400px;
+  height: auto;
+}
+
 .hero h1.missing-title {
   width: auto;
   margin: 0;
@@ -243,13 +254,6 @@ main {
   letter-spacing: 0.16em;
   line-height: 1.25;
   text-transform: uppercase;
-}
-
-.hero-lockup {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-inline: auto;
 }
 
 .lede {
@@ -939,7 +943,7 @@ body.trailer-open {
 
 .footer-lockup {
   display: block;
-  height: 0.7rem;
+  height: 28px;
   width: auto;
   opacity: 0.55;
 }
@@ -980,6 +984,11 @@ body.trailer-open {
 
   .hero h1 {
     width: min(34rem, 92%);
+  }
+
+  .hero-stacked {
+    width: min(260px, 72vw);
+    max-width: 280px;
   }
 
   .tagline {
@@ -1039,7 +1048,13 @@ body.trailer-open {
   }
 }
 
-@media (max-width: 400px) {
-  .brand-lockup { display: none; }
-  .brand-mark { width: 2.85rem; }
+@media (max-width: 520px) {
+  .site-header {
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: flex-start;
+  }
 }
