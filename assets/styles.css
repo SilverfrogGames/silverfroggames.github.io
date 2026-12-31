@@ -353,7 +353,7 @@ main {
   border-color: var(--line-strong);
 }
 
-/* All four covers are 16:9 banners and are shown in full, so title
+/* Covers are 16:9 banners and are shown in full, so title
    lettering and key art stay inside the frame. */
 .game-cover {
   position: relative;
@@ -388,6 +388,15 @@ main {
 /* Status pills sit with the card meta so they never cover the 16:9 artwork. */
 .game-status-inline {
   align-self: flex-start;
+}
+
+/* Longer bilingual status labels wrap inside the pill instead of overflowing. */
+.game-status-wrap {
+  max-width: 100%;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  white-space: normal;
+  text-wrap: pretty;
 }
 
 .game-meta {
@@ -527,6 +536,18 @@ button.game-link {
   color: var(--silver-bright);
   border-color: var(--silver);
   text-decoration: none;
+}
+
+.game-link-primary {
+  background: var(--silver-bright);
+  border-color: var(--silver-bright);
+  color: var(--bg);
+}
+
+.game-link-primary:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--bg);
 }
 
 .trailer-link {
@@ -1022,6 +1043,12 @@ body.trailer-open {
 
   .game-link {
     padding: 0.4rem 0.62rem;
+    letter-spacing: 0.06em;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .game-status-wrap {
     letter-spacing: 0.06em;
   }
 
